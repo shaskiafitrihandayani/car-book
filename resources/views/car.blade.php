@@ -1,25 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>Carbook - Katalog Mobil</title>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    
-    <link href="https://fonts.googleapis.com/css?family=Poppins:200,300,400,500,600,700,800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/open-iconic-bootstrap.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/animate.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/owl.carousel.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/owl.theme.default.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/magnific-popup.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/aos.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/ionicons.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/bootstrap-datepicker.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/jquery.timepicker.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/flaticon.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/icomoon.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/dark-theme.css') }}">
+@extends('layouts.app')
 
+@section('title', 'Carbook - Katalog Mobil')
+
+@push('styles')
     <style>
       .btn-batal-dark {
         background-color: #3a3a3a !important;
@@ -30,33 +13,15 @@
         background-color: #505050 !important;
       }
     </style>
-  </head>
-  <body>
-    
-    <nav class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light" id="ftco-navbar">
-      <div class="container">
-        <a class="navbar-brand" href="{{ url('/') }}">Car<span>Book</span></a>
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="oi oi-menu"></span> Menu
-        </button>
+@endpush
 
-        <div class="collapse navbar-collapse" id="ftco-nav">
-          <ul class="navbar-nav ml-auto">
-            <li class="nav-item"><a href="{{ url('/') }}" class="nav-link">Home</a></li>
-            <li class="nav-item active"><a href="{{ url('/car') }}" class="nav-link">Katalog</a></li>
-            <li class="nav-item"><a href="{{ url('/login') }}" class="nav-link">Login</a></li>
-            <li class="nav-item"><a href="{{ url('/login-admin') }}" class="nav-link">Login Admin</a></li>
-          </ul>
-        </div>
-      </div>
-    </nav>
-    
+@section('content')
     <section class="hero-wrap hero-wrap-2" style="background-image: url('{{ asset('images/bg_katalog.jpg') }}'); background-position: center; min-height: 350px;">
       <div class="overlay"></div>
       <div class="container">
         <div class="row no-gutters slider-text align-items-end justify-content-start py-5">
           <div class="col-md-9 pb-5">
-          	<p class="breadcrumbs"><span class="mr-2"><a href="{{ url('/') }}">Home <i class="ion-ios-arrow-forward"></i></a></span> <span>Katalog <i class="ion-ios-arrow-forward"></i></span></p>
+            <p class="breadcrumbs"><span class="mr-2"><a href="{{ url('/') }}">Home <i class="ion-ios-arrow-forward"></i></a></span> <span>Katalog <i class="ion-ios-arrow-forward"></i></span></p>
             <h1 class="mb-3 bread">Pilih Mobil Impian Anda</h1>
           </div>
         </div>
@@ -64,25 +29,25 @@
     </section>
 
     <section class="ftco-section">
-    	<div class="container">
-    		<div class="row">
+      <div class="container">
+        <div class="row">
           
           <!-- Contoh Card Mobil (nanti akan di-loop dari Controller Laravel) -->
-    			<div class="col-md-4 mb-4">
-    				<div class="car-wrap rounded position-relative">
+          <div class="col-md-4 mb-4">
+            <div class="car-wrap rounded position-relative">
               <div style="position: absolute; top: 15px; right: 15px; z-index: 5;">
                 <span class="badge badge-success px-3 py-2 shadow" style="font-size: 12px; border-radius: 20px; background-color: #01d28e;">
                   Tersedia
                 </span>
               </div>
 
-    					<div class="img rounded d-flex align-items-end" style="background-image: url('{{ asset('images/car-1.jpg') }}'); height: 240px; background-size: cover; background-position: center;"></div>
-    					<div class="text p-4">
-    						<h2 class="mb-0"><a href="{{ url('/car-single') }}">Mercedes SLK Roadster</a></h2>
-    						<div class="d-flex mb-3">
-	    						<span class="cat">Mercedes-Benz</span>
-	    						<p class="price ml-auto">Rp 7.500.000 <span>/hari</span></p>
-    						</div>
+              <div class="img rounded d-flex align-items-end" style="background-image: url('{{ asset('images/car-1.jpg') }}'); height: 240px; background-size: cover; background-position: center;"></div>
+              <div class="text p-4">
+                <h2 class="mb-0"><a href="{{ url('/car-single') }}">Mercedes SLK Roadster</a></h2>
+                <div class="d-flex mb-3">
+                  <span class="cat">Mercedes-Benz</span>
+                  <p class="price ml-auto">Rp 7.500.000 <span>/hari</span></p>
+                </div>
                 <p class="d-flex mb-0 d-block">
                   <button type="button"
                     class="btn btn-primary py-2 mr-1 btn-quick-book"
@@ -95,25 +60,25 @@
                   </button>
                   <a href="{{ url('/car-single') }}" class="btn btn-secondary py-2 ml-1">Details</a>
                 </p>
-    					</div>
-    				</div>
-    			</div>
+              </div>
+            </div>
+          </div>
 
           <div class="col-md-4 mb-4">
-    				<div class="car-wrap rounded position-relative">
+            <div class="car-wrap rounded position-relative">
               <div style="position: absolute; top: 15px; right: 15px; z-index: 5;">
                 <span class="badge badge-success px-3 py-2 shadow" style="font-size: 12px; border-radius: 20px; background-color: #01d28e;">
                   Tersedia
                 </span>
               </div>
 
-    					<div class="img rounded d-flex align-items-end" style="background-image: url('{{ asset('images/car-2.jpg') }}'); height: 240px; background-size: cover; background-position: center;"></div>
-    					<div class="text p-4">
-    						<h2 class="mb-0"><a href="{{ url('/car-single') }}">Range Rover Sport SUV</a></h2>
-    						<div class="d-flex mb-3">
-	    						<span class="cat">Land Rover</span>
-	    						<p class="price ml-auto">Rp 10.500.000 <span>/hari</span></p>
-    						</div>
+              <div class="img rounded d-flex align-items-end" style="background-image: url('{{ asset('images/car-2.jpg') }}'); height: 240px; background-size: cover; background-position: center;"></div>
+              <div class="text p-4">
+                <h2 class="mb-0"><a href="{{ url('/car-single') }}">Range Rover Sport SUV</a></h2>
+                <div class="d-flex mb-3">
+                  <span class="cat">Land Rover</span>
+                  <p class="price ml-auto">Rp 10.500.000 <span>/hari</span></p>
+                </div>
                 <p class="d-flex mb-0 d-block">
                   <button type="button"
                     class="btn btn-primary py-2 mr-1 btn-quick-book"
@@ -126,25 +91,25 @@
                   </button>
                   <a href="{{ url('/car-single') }}" class="btn btn-secondary py-2 ml-1">Details</a>
                 </p>
-    					</div>
-    				</div>
-    			</div>
+              </div>
+            </div>
+          </div>
 
           <div class="col-md-4 mb-4">
-    				<div class="car-wrap rounded position-relative">
+            <div class="car-wrap rounded position-relative">
               <div style="position: absolute; top: 15px; right: 15px; z-index: 5;">
                 <span class="badge badge-success px-3 py-2 shadow" style="font-size: 12px; border-radius: 20px; background-color: #01d28e;">
                   Tersedia
                 </span>
               </div>
 
-    					<div class="img rounded d-flex align-items-end" style="background-image: url('{{ asset('images/car-3.jpg') }}'); height: 240px; background-size: cover; background-position: center;"></div>
-    					<div class="text p-4">
-    						<h2 class="mb-0"><a href="{{ url('/car-single') }}">McLaren 720S Supercar</a></h2>
-    						<div class="d-flex mb-3">
-	    						<span class="cat">McLaren</span>
-	    						<p class="price ml-auto">Rp 22.500.000 <span>/hari</span></p>
-    						</div>
+              <div class="img rounded d-flex align-items-end" style="background-image: url('{{ asset('images/car-3.jpg') }}'); height: 240px; background-size: cover; background-position: center;"></div>
+              <div class="text p-4">
+                <h2 class="mb-0"><a href="{{ url('/car-single') }}">McLaren 720S Supercar</a></h2>
+                <div class="d-flex mb-3">
+                  <span class="cat">McLaren</span>
+                  <p class="price ml-auto">Rp 22.500.000 <span>/hari</span></p>
+                </div>
                 <p class="d-flex mb-0 d-block">
                   <button type="button"
                     class="btn btn-primary py-2 mr-1 btn-quick-book"
@@ -157,12 +122,12 @@
                   </button>
                   <a href="{{ url('/car-single') }}" class="btn btn-secondary py-2 ml-1">Details</a>
                 </p>
-    					</div>
-    				</div>
-    			</div>
+              </div>
+            </div>
+          </div>
 
-    		</div>
-    	</div>
+        </div>
+      </div>
     </section>
 
     <!-- konfirmasi penyewaan mobil -->
@@ -175,7 +140,8 @@
               <span aria-hidden="true">&times;</span>
             </button>
           </div>
-          <form action="{{ url('/payment') }}" method="GET">
+          <form action="{{ url('/payment') }}" method="POST">
+            @csrf
             <div class="modal-body">
               <input type="hidden" name="id_mobil" id="quickIdMobil">
               <input type="hidden" name="merk" id="quickMerk">
@@ -213,7 +179,7 @@
               <div class="form-row text-left">
                 <div class="form-group col-md-6">
                   <label class="font-weight-bold">Tanggal Mulai Sewa</label>
-                  <input type="date" name="tanggal_mulai" class="form-control" value="2026-12-21" required>
+                  <input type="date" name="tanggal_mulai" class="form-control" value="{{ date('Y-m-d') }}" required>
                 </div>
                 <div class="form-group col-md-6">
                   <label class="font-weight-bold">Total Pembayaran (<span id="quickRingkasanPaket">1 Jam</span>)</label>
@@ -240,11 +206,9 @@
         </div>
       </div>
     </div>
+@endsection
 
-    <script src="{{ asset('js/jquery.min.js') }}"></script>
-    <script src="{{ asset('js/bootstrap.min.js') }}"></script>
-    <script src="{{ asset('js/main.js') }}"></script>
-
+@push('scripts')
     <script>
       $(document).ready(function() {
         var hargaPerHari   = 0;
@@ -311,5 +275,4 @@
         $('#quickJumlahDurasi').on('input change', hitungQuickTotal);
       });
     </script>
-  </body>
-</html>
+@endpush

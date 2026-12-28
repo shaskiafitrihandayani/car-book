@@ -1,25 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>Detail Mobil - Mercedes SLK Roadster</title>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    
-    <link href="https://fonts.googleapis.com/css?family=Poppins:200,300,400,500,600,700,800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/open-iconic-bootstrap.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/animate.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/owl.carousel.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/owl.theme.default.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/magnific-popup.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/aos.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/ionicons.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/bootstrap-datepicker.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/jquery.timepicker.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/flaticon.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/icomoon.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/dark-theme.css') }}">
+@extends('layouts.app')
 
+@section('title', 'Detail Mobil - Mercedes SLK Roadster')
+
+@push('styles')
     <style>
       .spec-card {
         background-color: #1a1a1a !important;
@@ -147,27 +130,9 @@
         background-color: #505050 !important;
       }
     </style>
-  </head>
-  <body>
-    
-    <nav class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light" id="ftco-navbar">
-      <div class="container">
-        <a class="navbar-brand" href="{{ url('/') }}">Car<span>Book</span></a>
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="oi oi-menu"></span> Menu
-        </button>
+@endpush
 
-        <div class="collapse navbar-collapse" id="ftco-nav">
-          <ul class="navbar-nav ml-auto">
-            <li class="nav-item"><a href="{{ url('/') }}" class="nav-link">Home</a></li>
-            <li class="nav-item active"><a href="{{ url('/car') }}" class="nav-link">Katalog</a></li>
-            <li class="nav-item"><a href="{{ url('/login') }}" class="nav-link">Login</a></li>
-            <li class="nav-item"><a href="{{ url('/login-admin') }}" class="nav-link">Login Admin</a></li>
-          </ul>
-        </div>
-      </div>
-    </nav>
-
+@section('content')
     <section class="ftco-section ftco-car-details pt-5">
       <div class="container mt-4">
         <div class="row justify-content-center">
@@ -244,7 +209,7 @@
 
                 <div class="col-md-3">
                   <label for="inputTanggalMulai">Tanggal Mulai Sewa</label>
-                  <input type="date" id="inputTanggalMulai" class="form-control" value="2026-12-21">
+                  <input type="date" id="inputTanggalMulai" class="form-control" value="{{ date('Y-m-d') }}">
                 </div>
               </div>
 
@@ -391,7 +356,8 @@
               <span aria-hidden="true">&times;</span>
             </button>
           </div>
-          <form action="{{ url('/payment') }}" method="GET">
+          <form action="{{ url('/payment') }}" method="POST">
+            @csrf
             <div class="modal-body">
               <input type="hidden" name="id_mobil" value="1">
               <input type="hidden" name="merk" value="Mercedes-Benz">
@@ -433,11 +399,9 @@
         </div>
       </div>
     </div>
+@endsection
 
-    <script src="{{ asset('js/jquery.min.js') }}"></script>
-    <script src="{{ asset('js/bootstrap.min.js') }}"></script>
-    <script src="{{ asset('js/main.js') }}"></script>
-
+@push('scripts')
     <script>
       $(document).ready(function() {
         var tarifJam    = 750000;
@@ -522,5 +486,4 @@
         hitungTotalSewa();
       });
     </script>
-  </body>
-</html>
+@endpush
