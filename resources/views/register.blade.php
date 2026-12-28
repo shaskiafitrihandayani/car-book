@@ -1,42 +1,15 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>Register User - Carbook</title>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    
-    <link href="https://fonts.googleapis.com/css?family=Poppins:200,300,400,500,600,700,800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/open-iconic-bootstrap.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/animate.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/dark-theme.css') }}">
-  </head>
-  <body>
+@extends('layouts.app')
 
-    <nav class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light" id="ftco-navbar">
-      <div class="container">
-        <a class="navbar-brand" href="{{ url('/') }}">Car<span>Book</span></a>
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="oi oi-menu"></span> Menu
-        </button>
+@section('title', 'Register User - Carbook')
 
-        <div class="collapse navbar-collapse" id="ftco-nav">
-          <ul class="navbar-nav ml-auto">
-            <li class="nav-item"><a href="{{ url('/') }}" class="nav-link">Home</a></li>
-            <li class="nav-item"><a href="{{ url('/car') }}" class="nav-link">Katalog</a></li>
-            <li class="nav-item"><a href="{{ url('/login') }}" class="nav-link">Login</a></li>
-            <li class="nav-item"><a href="{{ url('/login-admin') }}" class="nav-link">Login Admin</a></li>
-          </ul>
-        </div>
-      </div>
-    </nav>
-
+@section('content')
     <section class="ftco-section">
       <div class="container">
         <div class="row justify-content-center mt-5">
           <div class="col-md-5">
             <div class="p-4 rounded shadow-sm border" style="background-color: #1a1a1a; border-color: #333 !important;">
-              <form action="{{ url('/login') }}" method="GET">
+              <form action="{{ url('/register') }}" method="POST">
+                @csrf
                 <div class="form-group">
                   <label class="font-weight-bold text-white">Nama Lengkap</label>
                   <input type="text" name="nama_lengkap" class="form-control" placeholder="Masukkan Nama Lengkap" required>
@@ -70,9 +43,4 @@
         </div>
       </div>
     </section>
-
-    <script src="{{ asset('js/jquery.min.js') }}"></script>
-    <script src="{{ asset('js/bootstrap.min.js') }}"></script>
-    <script src="{{ asset('js/main.js') }}"></script>
-  </body>
-</html>
+@endsection

@@ -1,16 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>Profile Saya - Carbook</title>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    
-    <link href="https://fonts.googleapis.com/css?family=Poppins:200,300,400,500,600,700,800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/open-iconic-bootstrap.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/animate.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/dark-theme.css') }}">
+@extends('layouts.app')
 
+@section('title', 'Profile Saya - Carbook')
+
+@push('styles')
     <style>
       body {
         background-color: #121212 !important;
@@ -130,27 +122,9 @@
         color: #ff4d4d !important;
       }
     </style>
-  </head>
-  <body>
+@endpush
 
-    <nav class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light" id="ftco-navbar">
-      <div class="container">
-        <a class="navbar-brand" href="{{ url('/') }}">Car<span>Book</span></a>
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="oi oi-menu"></span> Menu
-        </button>
-
-        <div class="collapse navbar-collapse" id="ftco-nav">
-          <ul class="navbar-nav ml-auto">
-            <li class="nav-item"><a href="{{ url('/') }}" class="nav-link">Home</a></li>
-            <li class="nav-item"><a href="{{ url('/car') }}" class="nav-link">Katalog</a></li>
-            <li class="nav-item active"><a href="{{ url('/profile') }}" class="nav-link">Profile</a></li>
-            <li class="nav-item"><a href="{{ url('/login') }}" class="nav-link font-weight-bold">Logout</a></li>
-          </ul>
-        </div>
-      </div>
-    </nav>
-
+@section('content')
     <div style="position: absolute; top: 82px; left: 0; right: 0; z-index: 10; pointer-events: none;">
       <div class="container">
         <span style="font-size: 13px; color: rgba(255, 255, 255, 0.75); letter-spacing: 0.5px; font-weight: 400;">
@@ -174,7 +148,8 @@
 
             <h5 class="font-weight-bold text-white mb-3">Ubah Profile</h5>
 
-            <form action="{{ url('/profile') }}" method="GET">
+            <form action="{{ url('/profile') }}" method="POST">
+              @csrf
               <div class="form-group">
                 <label>Nama Lengkap</label>
                 <input type="text" name="nama_lengkap" class="form-control" value="shaskia" required>
@@ -260,9 +235,4 @@
 
       </div>
     </div>
-
-    <script src="{{ asset('js/jquery.min.js') }}"></script>
-    <script src="{{ asset('js/bootstrap.min.js') }}"></script>
-    <script src="{{ asset('js/main.js') }}"></script>
-  </body>
-</html>
+@endsection
