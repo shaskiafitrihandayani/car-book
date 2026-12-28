@@ -1,237 +1,185 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>Pembayaran - Carbook</title>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    
-    <link href="https://fonts.googleapis.com/css?family=Poppins:200,300,400,500,600,700,800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/open-iconic-bootstrap.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/animate.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/dark-theme.css') }}">
+@extends('layouts.app')
 
+@section('title', 'Payment - Carbook')
+
+@push('styles')
     <style>
       body {
         background-color: #121212 !important;
         color: #ffffff !important;
       }
-      .payment-container {
+      .payment-wrapper {
         padding-top: 130px;
         padding-bottom: 70px;
       }
-      .dark-card {
+      .payment-card {
         background-color: #1a1a1a !important;
         border: 1px solid #333 !important;
         border-radius: 12px;
       }
-      .pay-option-box {
-        background-color: #241819;
-        border: 2px solid #e50914;
-        border-radius: 10px;
-        padding: 20px;
-      }
-      .pay-option-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 10px;
-      }
-      .brand-badges {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        flex-wrap: wrap;
-      }
-      .card-badge {
-        font-size: 11px;
-        font-weight: 700;
-        padding: 3px 8px;
-        border-radius: 4px;
-        letter-spacing: 0.5px;
-      }
-      .badge-visa { background-color: #1a1f71; color: #ffffff; }
-      .badge-mc { background-color: #eb001b; color: #ffffff; }
-      .badge-jcb { background-color: #0b4ea2; color: #ffffff; }
-      .badge-amex { background-color: #2e77bc; color: #ffffff; }
-
-      .dark-card label {
-        color: #cccccc !important;
-        font-size: 12.5px;
-        font-weight: 600;
-        margin-bottom: 6px;
-      }
-      .dark-card .form-control {
+      .payment-card .form-control {
         background-color: #262626 !important;
         color: #ffffff !important;
         border: 1px solid #444 !important;
         height: 46px !important;
-        border-radius: 8px;
       }
-      .dark-card .form-control:focus {
+      .payment-card .form-control:focus {
         border-color: #e50914 !important;
         box-shadow: none !important;
       }
-      .dark-card .form-control::placeholder {
-        color: #888888 !important;
+      .payment-card label {
+        color: #cccccc !important;
+        font-size: 13px;
+        font-weight: 600;
       }
       .summary-row {
         display: flex;
         justify-content: space-between;
         padding: 10px 0;
         border-bottom: 1px solid #2b2b2b;
-        font-size: 13.5px;
+        font-size: 14px;
       }
       .summary-row:last-child {
         border-bottom: none;
       }
+      .info-rekening-box {
+        background-color: #222222;
+        border: 1px dashed #555;
+        border-radius: 8px;
+        padding: 15px;
+        margin-top: 10px;
+        font-size: 13px;
+      }
       .btn-batal-dark {
-        background-color: #333333 !important;
+        background-color: #3a3a3a !important;
         color: #ffffff !important;
         border: 1px solid #555 !important;
-        border-radius: 8px;
-        font-weight: 600;
       }
       .btn-batal-dark:hover {
-        background-color: #484848 !important;
-        color: #ffffff !important;
+        background-color: #505050 !important;
       }
     </style>
-  </head>
-  <body>
+@endpush
 
-    <nav class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light" id="ftco-navbar">
-      <div class="container">
-        <a class="navbar-brand" href="{{ url('/') }}">Car<span>Book</span></a>
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="oi oi-menu"></span> Menu
-        </button>
-
-        <div class="collapse navbar-collapse" id="ftco-nav">
-          <ul class="navbar-nav ml-auto">
-            <li class="nav-item"><a href="{{ url('/') }}" class="nav-link">Home</a></li>
-            <li class="nav-item active"><a href="{{ url('/car') }}" class="nav-link">Katalog</a></li>
-            <li class="nav-item"><a href="{{ url('/profile') }}" class="nav-link">Profile</a></li>
-            <li class="nav-item"><a href="{{ url('/login') }}" class="nav-link font-weight-bold" onclick="return confirm('Yakin ingin logout?')">Logout</a></li>
-          </ul>
+@section('content')
+    <div class="container payment-wrapper">
+      <div class="row justify-content-center mb-4">
+        <div class="col-lg-10 text-center">
+          <h2 class="font-weight-bold text-white mb-1">Selesaikan Pembayaran</h2>
+          <p class="text-muted mb-0">Periksa kembali detail pesanan Anda dan unggah bukti transfer untuk konfirmasi</p>
         </div>
       </div>
-    </nav>
 
-    <div style="position: absolute; top: 82px; left: 0; right: 0; z-index: 10; pointer-events: none;">
-      <div class="container">
-        <span style="font-size: 13px; color: rgba(255, 255, 255, 0.75); letter-spacing: 0.5px;">
-          Halo, <strong style="color: #ffffff;">Pelanggan</strong>
-        </span>
-      </div>
-    </div>
+      <div class="row justify-content-center">
+        <!-- Ringkasan Pesanan -->
+        <div class="col-lg-5 mb-4">
+          <div class="p-4 payment-card shadow-sm h-100">
+            <h5 class="font-weight-bold text-white mb-3 pb-2" style="border-bottom: 1px solid #333;">
+              Ringkasan Penyewaan
+            </h5>
 
-    <div class="container payment-container">
-      <div class="row">
-        
-        <div class="col-lg-7 mb-4">
-          <div class="p-4 dark-card shadow-sm">
-            <h4 class="font-weight-bold text-white mb-1">Metode Pembayaran</h4>
-            <p class="text-muted mb-4" style="font-size: 13px;">Masukkan detail kartu Anda untuk menyelesaikan transaksi penyewaan</p>
-
-            <form action="{{ url('/profile') }}" method="GET">
-              <div class="pay-option-box mb-4">
-                <div class="pay-option-header pb-3 mb-3" style="border-bottom: 1px solid #3d282a;">
-                  <span class="font-weight-bold text-white" style="font-size: 15px;">Credit / Debit Card</span>
-                  <div class="brand-badges">
-                    <span class="card-badge badge-visa">VISA</span>
-                    <span class="card-badge badge-mc">Mastercard</span>
-                  </div>
-                </div>
-
-                <div class="form-group mb-3">
-                  <label>Nomor Kartu (Bank Card No.)</label>
-                  <input type="text" id="inputCardNo" class="form-control" placeholder="4532 1234 5678 9010" maxlength="19" required>
-                </div>
-
-                <div class="form-group mb-3">
-                  <label>Cardholder Name</label>
-                  <input type="text" id="inputCardName" class="form-control" placeholder="Masukkan nama sesuai kartu" value="Shaskia" required>
-                </div>
-
-                <div class="form-row">
-                  <div class="form-group col-6 mb-0">
-                    <label>Expiration Date</label>
-                    <input type="text" id="inputCardExp" class="form-control" placeholder="MM/YY" maxlength="5" required>
-                  </div>
-                  <div class="form-group col-6 mb-0">
-                    <label>CVV / CVC</label>
-                    <input type="password" id="inputCardCvv" class="form-control" placeholder="***" maxlength="4" required>
-                  </div>
-                </div>
-              </div>
-
-              <div class="d-flex justify-content-between" style="gap: 12px;">
-                <a href="{{ url('/car') }}" class="btn btn-batal-dark py-3 px-4 w-50 text-center">Batalkan</a>
-                <button type="submit" class="btn btn-primary py-3 px-4 w-50 font-weight-bold">Bayar Sekarang →</button>
-              </div>
-            </form>
-          </div>
-        </div>
-
-        <div class="col-lg-5">
-          <div class="p-4 dark-card shadow-sm">
-            <h5 class="font-weight-bold text-white mb-3 pb-3" style="border-bottom: 1px solid #333;">Ringkasan Penyewaan</h5>
-
-            <div class="d-flex align-items-center mb-3 pb-3" style="border-bottom: 1px solid #2b2b2b; gap: 14px;">
-              <img src="{{ asset('images/car-1.jpg') }}" width="95" height="65" style="object-fit: cover;" class="rounded border border-secondary">
+            <div class="d-flex align-items-center mb-4" style="gap: 15px;">
+              <img src="{{ asset('images/car-1.jpg') }}" alt="Mobil" width="100" height="70" style="object-fit: cover;" class="rounded border border-secondary">
               <div>
-                <span style="color: #e50914; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Mercedes-Benz</span>
+                <small class="text-danger font-weight-bold text-uppercase">Mercedes-Benz</small>
                 <h5 class="font-weight-bold text-white mb-0">Mercedes SLK Roadster</h5>
               </div>
             </div>
 
             <div class="summary-row">
-              <span class="text-muted">Paket &amp; Layanan</span>
-              <span class="text-white font-weight-bold">1 Hari (Lepas Kunci)</span>
-            </div>
-            <div class="summary-row">
-              <span class="text-muted">Tanggal Mulai</span>
-              <span class="text-white font-weight-bold">21 Dec 2026</span>
-            </div>
-            <div class="summary-row">
               <span class="text-muted">Nama Pemesan</span>
-              <span class="text-white font-weight-bold">Shaskia</span>
+              <span class="text-white font-weight-bold">{{ request('nama_pemesan', 'Pelanggan') }}</span>
             </div>
             <div class="summary-row">
               <span class="text-muted">No. WhatsApp / HP</span>
-              <span class="text-white font-weight-bold">081122334455</span>
+              <span class="text-white font-weight-bold">{{ request('no_hp', '-') }}</span>
             </div>
-
-            <div class="mt-3 pt-3 d-flex justify-content-between align-items-center" style="border-top: 1px dashed #444;">
-              <span class="text-muted font-weight-bold">Total Pembayaran</span>
-              <span class="font-weight-bold" style="font-size: 24px; color: #ffcc00;">
-                Rp 7.500.000
+            <div class="summary-row">
+              <span class="text-muted">Tanggal Mulai Sewa</span>
+              <span class="text-white font-weight-bold">{{ request('tanggal_mulai', date('Y-m-d')) }}</span>
+            </div>
+            <div class="summary-row">
+              <span class="text-muted">Paket & Durasi</span>
+              <span class="text-white font-weight-bold">{{ request('paket_sewa', '1 Hari (Lepas Kunci)') }}</span>
+            </div>
+            <div class="summary-row mt-2 pt-3" style="border-top: 1px solid #444;">
+              <span class="font-weight-bold text-white" style="font-size: 16px;">Total Pembayaran</span>
+              <span class="font-weight-bold" style="font-size: 20px; color: #ffcc00;">
+                Rp {{ number_format((int) request('total_harga', 7500000), 0, ',', '.') }}
               </span>
             </div>
           </div>
         </div>
 
+        <!-- Form Pembayaran -->
+        <div class="col-lg-5 mb-4">
+          <div class="p-4 payment-card shadow-sm h-100">
+            <h5 class="font-weight-bold text-white mb-3 pb-2" style="border-bottom: 1px solid #333;">
+              Metode & Konfirmasi Pembayaran
+            </h5>
+
+            <form action="{{ url('/payment/confirm') }}" method="POST" enctype="multipart/form-data">
+              @csrf
+              <input type="hidden" name="id_mobil" value="{{ request('id_mobil', 1) }}">
+              <input type="hidden" name="nama_mobil" value="{{ request('nama_mobil', 'Mercedes SLK Roadster') }}">
+              <input type="hidden" name="paket_sewa" value="{{ request('paket_sewa', '1 Hari (Lepas Kunci)') }}">
+              <input type="hidden" name="tanggal_mulai" value="{{ request('tanggal_mulai', date('Y-m-d')) }}">
+              <input type="hidden" name="nama_pemesan" value="{{ request('nama_pemesan', '') }}">
+              <input type="hidden" name="no_hp" value="{{ request('no_hp', '') }}">
+              <input type="hidden" name="total_harga" value="{{ request('total_harga', 7500000) }}">
+
+              <div class="form-group">
+                <label for="metodePembayaran">Pilih Metode Pembayaran</label>
+                <select name="metode_pembayaran" id="metodePembayaran" class="form-control" required>
+                  <option value="BCA">Transfer Bank BCA</option>
+                  <option value="Mandiri">Transfer Bank Mandiri</option>
+                  <option value="QRIS">QRIS (Semua E-Wallet & M-Banking)</option>
+                  <option value="Dana">E-Wallet DANA / GoPay / OVO</option>
+                </select>
+                <div class="info-rekening-box" id="infoRekening">
+                  <div class="font-weight-bold text-white mb-1">Bank BCA - 8820 1928 3746</div>
+                  <div class="text-muted">a.n. PT CarBook Rental Indonesia</div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="buktiTransfer">Upload Bukti Pembayaran (JPG/PNG)</label>
+                <input type="file" name="bukti_transfer" id="buktiTransfer" class="form-control-file text-white" accept=".jpg,.jpeg,.png" required>
+                <small class="text-muted d-block mt-1">Maksimal ukuran file 2MB.</small>
+              </div>
+
+              <div class="mt-4 d-flex flex-column" style="gap: 10px;">
+                <button type="submit" class="btn btn-primary btn-block py-3 font-weight-bold">
+                  Konfirmasi Pembayaran
+                </button>
+                <a href="{{ url('/car') }}" class="btn btn-batal-dark btn-block py-2">
+                  Batal & Kembali ke Katalog
+                </a>
+              </div>
+            </form>
+          </div>
+        </div>
       </div>
     </div>
+@endsection
 
-    <script src="{{ asset('js/jquery.min.js') }}"></script>
-    <script src="{{ asset('js/bootstrap.min.js') }}"></script>
-    <script src="{{ asset('js/main.js') }}"></script>
+@push('scripts')
     <script>
       $(document).ready(function() {
-        $('#inputCardNo').on('input', function() {
-          var val = $(this).val().replace(/\D/g, '').substring(0, 16);
-          var formatted = val.match(/.{1,4}/g);
-          $(this).val(formatted ? formatted.join(' ') : '');
-        });
-
-        $('#inputCardExp').on('input', function() {
-          var val = $(this).val().replace(/\D/g, '').substring(0, 4);
-          $(this).val(val.length >= 3 ? val.substring(0, 2) + '/' + val.substring(2) : val);
+        $('#metodePembayaran').on('change', function() {
+          var metode = $(this).val();
+          var html = '';
+          if (metode === 'BCA') {
+            html = '<div class="font-weight-bold text-white mb-1">Bank BCA - 8820 1928 3746</div><div class="text-muted">a.n. PT CarBook Rental Indonesia</div>';
+          } else if (metode === 'Mandiri') {
+            html = '<div class="font-weight-bold text-white mb-1">Bank Mandiri - 1370 0098 7654 3</div><div class="text-muted">a.n. PT CarBook Rental Indonesia</div>';
+          } else if (metode === 'QRIS') {
+            html = '<div class="font-weight-bold text-white mb-1">Scan QRIS CarBook</div><div class="text-muted">Mendukung BCA Mobile, Livin, DANA, OVO, GoPay, & ShopeePay</div>';
+          } else {
+            html = '<div class="font-weight-bold text-white mb-1">DANA / GoPay / OVO - 0812 3456 7890</div><div class="text-muted">a.n. PT CarBook Rental Indonesia</div>';
+          }
+          $('#infoRekening').html(html);
         });
       });
     </script>
-  </body>
-</html>
+@endpush
